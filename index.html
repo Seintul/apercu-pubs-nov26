@@ -1,0 +1,1018 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<style>body{margin:0} img{max-width:100%} [hidden]{display:none!important}</style>
+<title>Pubs NOV26 Addoha &amp; Coralia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout : fiche de revue publicitaire - bandeau marque, puis projets, puis grille de pubs telles qu'elles s'afficheront */
+:root {
+  --bg: #f3f4f6; --surface: #ffffff; --ink: #15181e; --muted: #5b6270; --line: #e1e4ea; --chip: #eceef3;
+  --addoha: #c2410c; --coralia: #1d3a8a; --ok: #157a3c; --warn-bg: #fff3d1; --warn-ink: #6e4600; --new-bg: #e2f5e9; --new-ink: #136b35;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0e1015; --surface: #171a21; --ink: #e7e9ee; --muted: #9ba2ae; --line: #2a2f39; --chip: #232733;
+  --addoha: #fb8c4a; --coralia: #8fb0ff; --ok: #5bd68a; --warn-bg: #3a2c0c; --warn-ink: #f4cf78; --new-bg: #123322; --new-ink: #7fe0a6; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0e1015; --surface: #171a21; --ink: #e7e9ee; --muted: #9ba2ae; --line: #2a2f39; --chip: #232733;
+  --addoha: #fb8c4a; --coralia: #8fb0ff; --ok: #5bd68a; --warn-bg: #3a2c0c; --warn-ink: #f4cf78; --new-bg: #123322; --new-ink: #7fe0a6; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--font-body); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface) }
+.wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0 }
+a { color: inherit } a:focus-visible, summary:focus-visible { outline: 2px solid var(--coralia); outline-offset: 2px; border-radius: 4px }
+.top { background: var(--surface); border-bottom: 1px solid var(--line); padding-block: 28px 20px }
+.top .eyebrow { margin: 0 0 6px }
+h1 { font-size: clamp(26px, 4vw, 36px); letter-spacing: -0.01em }
+.lede { color: var(--muted); max-width: 68ch; margin: 8px 0 0 }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 20px }
+.stat { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px }
+.stat b { display: block; font: 600 26px/1.1 var(--font-display); font-variant-numeric: tabular-nums }
+.stat span { color: var(--muted); font-size: 13px }
+.stat.addoha b { color: var(--addoha) } .stat.coralia b { color: var(--coralia) } .stat.good b { color: var(--ok) }
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line) }
+.nav .wrap { display: flex; gap: 16px; overflow-x: auto; padding-block: 10px; scrollbar-width: thin }
+.nav-group { display: flex; gap: 6px; align-items: center; flex: none }
+.nav-group > span { font: 600 11px/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase; margin-right: 2px }
+.nav-group.addoha > span { color: var(--addoha) } .nav-group.coralia > span { color: var(--coralia) }
+.nav a { white-space: nowrap; text-decoration: none; font-size: 13px; padding: 4px 10px; border-radius: 999px; background: var(--chip); display: inline-flex; align-items: center; gap: 6px }
+.nav a:hover { background: var(--line) }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--warn-ink); display: inline-block }
+main { padding-block: 24px 48px; display: grid; gap: 22px }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 }
+.todo { background: var(--warn-bg); color: var(--warn-ink); border-radius: 12px; padding: 16px 18px }
+.todo h2 { font-size: 17px } .todo p { margin: 6px 0 0; max-width: 75ch }
+.todo ul { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 0; margin: 10px 0 0; list-style: none }
+.todo a { font-weight: 600 }
+.brand-band { display: flex; align-items: baseline; gap: 12px; padding-top: 10px; border-top: 3px solid var(--line) }
+.brand-band.addoha { border-color: var(--addoha) } .brand-band.coralia { border-color: var(--coralia) }
+.brand-band h2 { font-size: 24px } .brand-band p { margin: 0; color: var(--muted) }
+.proj { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; scroll-margin-top: 70px; display: grid; gap: 14px; min-width: 0 }
+.proj-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap }
+.proj.addoha .eyebrow { color: var(--addoha) } .proj.coralia .eyebrow { color: var(--coralia) }
+.proj h3 { font-size: 22px }
+.count { margin: 0; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums }
+.lp { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; font-size: 14px }
+.lp-label { color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase }
+.lp ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; min-width: 0 }
+.lp li { display: flex; gap: 10px; flex-wrap: wrap; align-items: baseline; min-width: 0 }
+.lp li a { word-break: break-all; font-weight: 500 }
+.ok { color: var(--ok); font-size: 13px; white-space: nowrap }
+.ok::before { content: "● "; }
+.check { background: var(--warn-bg); color: var(--warn-ink); border-radius: 10px; padding: 10px 14px; font-size: 14px }
+.check p { margin: 2px 0 0 }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 14px; align-items: start }
+.ad { border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: grid; gap: 10px; min-width: 0; background: var(--surface) }
+.ad-head { display: flex; align-items: center; gap: 10px }
+.avatar { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: var(--surface); font: 700 15px/1 var(--font-display); flex: none }
+.ad.addoha .avatar { background: var(--addoha) } .ad.coralia .avatar { background: var(--coralia) }
+.who { display: flex; flex-direction: column; line-height: 1.2 } .who small { color: var(--muted); font-size: 12px }
+.chips { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end }
+.chip { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--chip); color: var(--muted) }
+.chip.new { background: var(--new-bg); color: var(--new-ink) }
+.ad-name { margin: 0; font: 12px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted) }
+.caption { white-space: pre-wrap; unicode-bidi: plaintext; text-align: start; font-size: 14px; overflow-wrap: anywhere }
+.media { display: grid; gap: 8px }
+.others { display: flex; gap: 8px; align-items: flex-start }
+figure { margin: 0; min-width: 0 }
+.frame { position: relative }
+.frame img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); background: var(--chip) }
+figure.small { flex: 0 1 34% }
+figure.small:only-child { flex-basis: 40% }
+figcaption { font-size: 11.5px; color: var(--muted); margin-top: 4px }
+.play { position: absolute; left: 50%; top: 50%; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; background: rgba(0,0,0,.6) }
+.play::after { content: ""; position: absolute; left: 19px; top: 14px; border-style: solid; border-width: 10px 0 10px 16px; border-color: transparent transparent transparent #fff }
+.dur { position: absolute; left: 8px; bottom: 8px; font-size: 12px; font-weight: 600; color: #fff; background: rgba(0,0,0,.6); padding: 2px 7px; border-radius: 6px }
+.carousel { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scroll-snap-type: x mandatory }
+.car { flex: 0 0 62%; scroll-snap-align: start }
+.car img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line) }
+.fmt-note { margin: 0; font-size: 12px; color: var(--muted) }
+.ad-foot { display: flex; gap: 12px; align-items: center; border-top: 1px solid var(--line); padding-top: 10px }
+.headline { display: grid; gap: 2px; min-width: 0 }
+.headline small { font-size: 11px; color: var(--muted); letter-spacing: .04em }
+.headline b { font-size: 14px; overflow-wrap: anywhere }
+.legal { font-size: 11.5px; color: var(--muted) }
+.cta { margin-left: auto; flex: none; font-size: 13px; font-weight: 600; background: var(--chip); padding: 7px 12px; border-radius: 6px }
+.ad-links { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px }
+.ad-links a { font-weight: 600; text-decoration: none } .ad-links a:hover { text-decoration: underline }
+.ad.addoha .ad-links a { color: var(--addoha) } .ad.coralia .ad-links a { color: var(--coralia) }
+.paused { font-size: 14px; color: var(--muted) }
+.paused summary { cursor: pointer; font-weight: 600 }
+.paused ul { margin: 8px 0 0; padding-left: 18px }
+footer.wrap { color: var(--muted); font-size: 13px; padding-block: 0 32px }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth } }
+</style>
+</head>
+<body>
+
+
+<header class="top"><div class="wrap">
+  <p class="eyebrow">Campagnes Meta · NOV26</p>
+  <h1>Pubs prêtes au lancement - Addoha &amp; Coralia</h1>
+  <p class="lede">Les deux campagnes sont en pause. Cette page montre exactement ce qui diffusera dès leur réactivation : chaque pub avec son visuel, son texte et la page vers laquelle elle redirige. État vérifié sur Meta le 30/11/2026.</p>
+  <div class="stats">
+    <div class="stat addoha"><b>18</b><span>pubs Addoha · 11 projets</span></div>
+    <div class="stat coralia"><b>12</b><span>pubs Coralia · 4 projets</span></div>
+    <div class="stat good"><b>15/15</b><span>pages de destination en ligne avec formulaire</span></div>
+    <div class="stat"><b>6</b><span>points à valider avec le client</span></div>
+  </div>
+</div></header>
+
+<nav class="nav" aria-label="Projets"><div class="wrap">
+  <div class="nav-group addoha"><span>Addoha</span><a href="#anwar">Al Anwar <span class=dot title="Point à valider"></span></a><a href="#assil">Al Assil</a><a href="#firdaous">Al Firdaous <span class=dot title="Point à valider"></span></a><a href="#moustakbal">Al Moustakbal</a><a href="#yacout">Al Yacout <span class=dot title="Point à valider"></span></a><a href="#hadaik-eco">Hadaik Arrahma Eco</a><a href="#hadaik-ms">Hadaik Arrahma MS <span class=dot title="Point à valider"></span></a><a href="#hadaik-oujda">Hadaik Oujda</a><a href="#nour">Nour Lissasfa</a><a href="#pdm">Portes de Marrakech <span class=dot title="Point à valider"></span></a><a href="#sable">Sable d&#x27;Or</a></div>
+  <div class="nav-group coralia"><span>Coralia</span><a href="#zaers">Les Résidences des Zaërs</a><a href="#sidi-rahal">La Perle de Sidi Rahal <span class=dot title="Point à valider"></span></a><a href="#islane">Islane</a><a href="#occ">Oujda City Center</a></div>
+</div></nav>
+
+<main class="wrap">
+  <section class="todo" aria-labelledby="todo-t">
+    <h2 id="todo-t">À valider avec le client avant le lancement</h2>
+    <p>Sur ces projets, le texte de la pub ne concorde pas avec le nouveau visuel envoyé le 25/11, ou un doublon est possible. Le détail est en haut de chaque projet.</p>
+    <ul><li><a href="#anwar">Al Anwar</a></li><li><a href="#firdaous">Al Firdaous</a></li><li><a href="#yacout">Al Yacout</a></li><li><a href="#hadaik-ms">Hadaik Arrahma MS</a></li><li><a href="#pdm">Portes de Marrakech</a></li><li><a href="#sidi-rahal">La Perle de Sidi Rahal</a></li></ul>
+  </section>
+  <div class="brand-band addoha"><h2>Addoha</h2><p>18 pubs · 11 projets</p></div>
+  <section class="proj addoha" id="anwar">
+  <div class="proj-head">
+    <div><p class="eyebrow">Addoha · Tit Mellil, Casablanca</p><h3>Al Anwar</h3></div>
+    <p class="count">1 pub au lancement</p>
+  </div>
+  <div class="lp"><span class="lp-label">Redirige vers</span><ul><li><a href="https://www.groupeaddoha.com/campagnes/%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%A5%D9%82%D8%A7%D9%85%D8%A9-%D8%A7%D9%84%D8%A3%D9%86%D9%88%D8%A7%D8%B1-webeuz/?utm_campaign=CAMPAGNE_ADDOHA_WEBEUZ_NOV26" target="_blank" rel="noopener" dir="auto">groupeaddoha.com/campagnes/مشروع-إقامة-الأنوار-webeuz/</a>
+        <span class="ok">Page en ligne · formulaire présent</span></li></ul></div>
+  <div class="check" role="note"><b>À valider avec le client</b><p>Le texte annonce <b dir="rtl">ابتداء من 430.000 درهم</b> alors que le nouveau visuel affiche <b>435 000 DH</b>.</p></div>
+  <div class="grid"><article class="ad addoha">
+  <header class="ad-head">
+    <span class="avatar" aria-hidden="true">A</span>
+    <div class="who"><b>Addoha</b><small>Sponsorisé</small></div>
+    <div class="chips"><span class="chip">Image</span><span class="chip new">Nouveaux visuels</span></div>
+  </header>
+  <p class="ad-name">Al Anwar - Visuel - NOV26</p>
+  <div class="caption">✨ انطلاق تسويق إقامة الأنوار بتيط مليل✨
+
+شقق من السكن المتوسط
+
+صالون، بهو، 2 إلى 3 غرف، مطبخ، حمام إلى 2 حمامات
+
+ابتداء من 430.000 درهم
+
+إقامة مجهزة بمصعد و مرآب تحت أرضي
+
+هذا المشروع مؤهل لدعم السكن بقيمة 70.000 درهم
+
+📞 سارعوا لملإ الاستمارة للاستفادة من عروضنا</div>
+  <div class="media"><figure class="main"><div class="frame">
+          <img src="img/dcf7277220d9.jpg" alt="Fil d&#x27;actualité (1:1)" width="900" height="900" loading="lazy"></div>
+          <figcaption>Fil d&#x27;actualité (1:1)</figcaption></figure><div class="others"><figure class="small"><div class="frame">
+          <img src="img/ed92af47a41c.jpg" alt="Stories / Reels (9:16)" width="506" height="900" loading="lazy"></div>
+          <figcaption>Stories / Reels (9:16)</figcaption></figure></div></div>
+  <div class="ad-foot">
+    <div class="headline"><small>GROUPEADDOHA.COM</small><b dir="auto">جديد الضحى بمدينة الدارالبيضاء 📣</b><span class="legal" dir="auto">طبقًا للقانون 09-08، يحق لك الوصول إلى بياناتك الشخصية وتصحيحها والاعتراض على معالجتها.</span></div>
+    <span class="cta">En savoir plus</span>
+  </div>
+  <div class="ad-links"><a href="https://www.groupeaddoha.com/campagnes/%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%A5%D9%82%D8%A7%D9%85%D8%A9-%D8%A7%D9%84%D8%A3%D9%86%D9%88%D8%A7%D8%B1-webeuz/?utm_campaign=CAMPAGNE_ADDOHA_WEBEUZ_NOV26" target="_blank" rel="noopener">Page de destination ↗</a><a href="https://fb.me/2b0xqgxguNUeSdd" target="_blank" rel="noopener">Aperçu Facebook ↗</a></div>
+</article></div>
+  
+</section><section class="proj addoha" id="assil">
+  <div class="proj-head">
+    <div><p class="eyebrow">Addoha · Meknès</p><h3>Al Assil</h3></div>
+    <p class="count">1 pub au lancement</p>
+  </div>
+  <div class="lp"><span class="lp-label">Redirige vers</span><ul><li><a href="https://www.groupeaddoha.com/campagnes/%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%A7%D9%84%D8%A3%D8%B5%D9%8A%D9%84-webeuz/?utm_campaign=CAMPAGNE_ADDOHA_WEBEUZ_NOV26" target="_blank" rel="noopener" dir="auto">groupeaddoha.com/campagnes/مشروع-الأصيل-webeuz/</a>
+        <span class="ok">Page en ligne · formulaire présent</span></li></ul></div>
+  
+  <div class="grid"><article class="ad addoha">
+  <header class="ad-head">
+    <span class="avatar" aria-hidden="true">A</span>
+    <div class="who"><b>Addoha</b><small>Sponsorisé</small></div>
+    <div class="chips"><span class="chip">Image</span><span class="chip new">Nouveaux visuels</span></div>
+  </header>
+  <p class="ad-name">Al Assil - Visuel - NOV26</p>
+  <div class="caption">استافدوا دابا من ثمن خيالي فمشروع الأصيل برياض تولال ✨
+
+شقق جاهزة للتسليم فالحين مكونة من:
+✅ صالون + 3 غرف + مطبخ + حمام
+
+ابتداءً من 20 مليون فقط!
+
+📞 سارعوا لملإ الاستمارة للحصول على جميع المعلومات فالحين</div>
+  <div class="media"><figure class="main"><div class="frame">
+          <img src="img/658cc878eaed.jpg" alt="Fil d&#x27;actualité (1:1)" width="900" height="900" loading="lazy"></div>
+          <figcaption>Fil d&#x27;actualité (1:1)</figcaption></figure><div class="others"><figure class="small"><div class="frame">
+          <img src="img/028cb063741e.jpg" alt="Stories / Reels (9:16)" width="506" height="900" loading="lazy"></div>
+          <figcaption>Stories / Reels (9:16)</figcaption></figure></div></div>
+  <div class="ad-foot">
+    <div class="headline"><small>GROUPEADDOHA.COM</small><b dir="auto">فرصة ما كتعوضش بمدينة مكناس 📣</b><span class="legal" dir="auto">طبقًا للقانون 09-08، يحق لك الوصول إلى بياناتك الشخصية وتصحيحها والاعتراض على معالجتها.</span></div>
+    <span class="cta">En savoir plus</span>
+  </div>
+  <div class="ad-links"><a href="https://www.groupeaddoha.com/campagnes/%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%A7%D9%84%D8%A3%D8%B5%D9%8A%D9%84-webeuz/?utm_campaign=CAMPAGNE_ADDOHA_WEBEUZ_NOV26" target="_blank" rel="noopener">Page de destination ↗</a><a href="https://fb.me/1ZgLpLrT53J2y6n" target="_blank" rel="noopener">Aperçu Facebook ↗</a></div>
+</article></div>
+  
+</section><section class="proj addoha" id="firdaous">
+  <div class="proj-head">
+    <div><p class="eyebrow">Addoha · Aïn Aouda, région de Rabat</p><h3>Al Firdaous</h3></div>
+    <p class="count">2 pubs au lancement</p>
+  </div>
+  <div class="lp"><span class="lp-label">Redirige vers</span><ul><li><a href="https://www.groupeaddoha.com/campagnes/%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%A7%D9%84%D9%81%D8%B1%D8%AF%D9%88%D8%B3/?utm_campaign=CAMPAGNE_ADDOHA_WEBEUZ_NOV26" target="_blank" rel="noopener" dir="auto">groupeaddoha.com/campagnes/مشروع-الفردوس/</a>
+        <span class="ok">Page en ligne · formulaire présent</span></li></ul></div>
+  <div class="check" role="note"><b>À valider avec le client</b><p>Le texte situe le projet à <b>Kénitra (Hay Al Issam)</b> avec salon, 3 chambres et 2 salles de bain. Le nouveau visuel dit <b>Aïn Aouda</b> et <b>duplex sur 2 niveaux</b>. Le prix concorde (320 000 DH après aide).</p></div>
+  <div class="grid"><article class="ad addoha">
+  <header class="ad-head">
+    <span class="avatar" aria-hidden="true">A</span>
+    <div class="who"><b>Addoha</b><small>Sponsorisé</small></div>
+    <div class="chips"><span class="chip">Image</span><span class="chip new">Nouvelle pub</span></div>
+  </header>
+  <p class="ad-name">Al Firdaous - Visuel - NOV26</p>
+  <div class="caption">الضحى تتقدم لكم شقق متوفرة للبيع بمشروع الفردوس بمدينة القنيطرة (حي العصام)، بموقع استراتيجي على بُعد دقائق قليلة من المنطقة الصناعية
+تتكون من صالون، 3 غرف، مطبخ و 2 حمامات
+✓ ب 32 مليون
+هاد المشروع مؤهل لدعم السكن بقيمة 70.000 درهم
+📞 سارعوا لملإ الاستمارة للاستفادة من عروضنا</div>
+  <div class="media"><figure class="main"><div class="frame">
+          <img src="img/97ec47a6bb37.jpg" alt="Fil d&#x27;actualité (1:1)" width="900" height="900" loading="lazy"></div>
+          <figcaption>Fil d&#x27;actualité (1:1)</figcaption></figure><div class="others"><figure class="small"><div class="frame">
+          <img src="img/04ee2cbd1fe9.jpg" alt="Stories / Reels (9:16)" width="506" height="900" loading="lazy"></div>
+          <figcaption>Stories / Reels (9:16)</figcaption></figure></div></div>
+  <div class="ad-foot">
+    <div class="headline"><small>GROUPEADDOHA.COM</small><b dir="auto">حصري بجهة الرباط و مدينة الفردوس</b><span class="legal" dir="auto">طبقًا للقانون 09-08، يحق لك الوصول إلى بياناتك الشخصية وتصحيحها والاعتراض على معالجتها.</span></div>
+    <span class="cta">En savoir plus</span>
+  </div>
+  <div class="ad-links"><a href="https://www.groupeaddoha.com/campagnes/%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%A7%D9%84%D9%81%D8%B1%D8%AF%D9%88%D8%B3/?utm_campaign=CAMPAGNE_ADDOHA_WEBEUZ_NOV26" target="_blank" rel="noopener">Page de destination ↗</a><a href="https://fb.me/1XUkR2wkQ0SEueD" target="_blank" rel="noopener">Aperçu Facebook ↗</a></div>
+</article><article class="ad addoha">
+  <header class="ad-head">
+    <span class="avatar" aria-hidden="true">A</span>
+    <div class="who"><b>Addoha</b><small>Sponsorisé</small></div>
+    <div class="chips"><span class="chip">Vidéo</span></div>
+  </header>
+  <p class="ad-name">Al Firdaous - Video - NOV26</p>
+  <div class="caption">الضحى تتقدم لكم شقق متوفرة للبيع بمشروع الفردوس بمدينة القنيطرة (حي العصام)، بموقع استراتيجي على بُعد دقائق قليلة من المنطقة الصناعية
+تتكون من صالون، 3 غرف، مطبخ و 2 حمامات
+✓ ب 32 مليون
+هاد المشروع مؤهل لدعم السكن بقيمة 70.000 درهم
+📞 سارعوا لملإ الاستمارة للاستفادة من عروضنا</div>
+  <div class="media"><figure class="main"><div class="frame">
+          <img src="img/v1639544644323869.jpg" alt="Colonne droite / recherche (16:9)" width="900" height="506" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">Vidéo · 58 s</span></div>
+          <figcaption>Colonne droite / recherche (16:9)</figcaption></figure></div>
+  <div class="ad-foot">
+    <div class="headline"><small>GROUPEADDOHA.COM</small><b dir="auto">حصري بجهة الرباط و مدينة الفردوس</b></div>
+    <span class="cta">En savoir plus</span>
+  </div>
+  <div class="ad-links"><a href="https://www.groupeaddoha.com/campagnes/%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%A7%D9%84%D9%81%D8%B1%D8%AF%D9%88%D8%B3/?utm_campaign=CAMPAGNE_ADDOHA_WEBEUZ_NOV26" target="_blank" rel="noopener">Page de destination ↗</a><a href="https://fb.me/28UhLocEU0EPeGj" target="_blank" rel="noopener">Aperçu Facebook ↗</a></div>
+</article></div>
+  
+</section><section class="proj addoha" id="moustakbal">
+  <div class="proj-head">
+    <div><p class="eyebrow">Addoha · Laâyoune</p><h3>Al Moustakbal</h3></div>
+    <p class="count">2 pubs au lancement</p>
+  </div>
+  <div class="lp"><span class="lp-label">Redirige vers</span><ul><li><a href="https://www.groupeaddoha.com/campagnes/%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%82%D8%A8%D9%84-webeuz/?utm_campaign=CAMPAGNE_ADDOHA_WEBEUZ_NOV26" target="_blank" rel="noopener" dir="auto">groupeaddoha.com/campagnes/مشروع-المستقبل-webeuz/</a>
+        <span class="ok">Page en ligne · formulaire présent</span></li></ul></div>
+  
+  <div class="grid"><article class="ad addoha">
+  <header class="ad-head">
+    <span class="avatar" aria-hidden="true">A</span>
+    <div class="who"><b>Addoha</b><small>Sponsorisé</small></div>
+    <div class="chips"><span class="chip">Image</span><span class="chip new">Nouvelle pub</span></div>
+  </header>
+  <p class="ad-name">Al Moustakbal - Visuel - NOV26</p>
+  <div class="caption">ماتضيعوش الفرصة بمدينة العيون: انطلاق تسويق شطر جديد فمشروع المستقبل:
+
+👈شقق ممتازة مكونة من صالون ، 3 غرف، مطبخ و 2 حمامات
+
+ابتداء من 33 مليون
+
+مشروع مجهز بمصاعد و تيستافد من برنامج دعم السكن بقيمة 70.000 درهم
+
+📞 سارعوا لملإ الاستمارة للحصول على جميع المعلومات فالحين</div>
+  <div class="media"><figure class="main"><div class="frame">
+          <img src="img/b46027f07d78.jpg" alt="Fil d&#x27;actualité (1:1)" width="900" height="900" loading="lazy"></div>
+          <figcaption>Fil d&#x27;actualité (1:1)</figcaption></figure><div class="others"><figure class="small"><div class="frame">
+          <img src="img/624ffef9b66e.jpg" alt="Stories / Reels (9:16)" width="506" height="900" loading="lazy"></div>
+          <figcaption>Stories / Reels (9:16)</figcaption></figure></div></div>
+  <div class="ad-foot">
+    <div class="headline"><small>GROUPEADDOHA.COM</small><b dir="auto">✨مشروع المستقبل بقلب مدينة العيون✨</b><span class="legal" dir="auto">طبقًا للقانون 09-08، يحق لك الوصول إلى بياناتك الشخصية وتصحيحها والاعتراض على معالجتها.</span></div>
+    <span class="cta">En savoir plus</span>
+  </div>
+  <div class="ad-links"><a href="https://www.groupeaddoha.com/campagnes/%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%82%D8%A8%D9%84-webeuz/?utm_campaign=CAMPAGNE_ADDOHA_WEBEUZ_NOV26" target="_blank" rel="noopener">Page de destination ↗</a><a href="https://fb.me/zlj6S4DlpMeN9Fo" target="_blank" rel="noopener">Aperçu Facebook ↗</a></div>
+</article><article class="ad addoha">
+  <header class="ad-head">
+    <span class="avatar" aria-hidden="true">A</span>
+    <div class="who"><b>Addoha</b><small>Sponsorisé</small></div>
+    <div class="chips"><span class="chip">Vidéo</span></div>
+  </header>
+  <p class="ad-name">Al Moustakbal - Video - NOV26</p>
+  <div class="caption">ماتضيعوش الفرصة بمدينة العيون: انطلاق تسويق شطر جديد فمشروع المستقبل:
+
+👈شقق ممتازة مكونة من صالون ، 3 غرف، مطبخ و 2 حمامات
+
+ابتداء من 33 مليون
+
+مشروع مجهز بمصاعد و تيستافد من برنامج دعم السكن بقيمة 70.000 درهم
+
+📞 سارعوا لملإ الاستمارة للحصول على جميع المعلومات فالحين</div>
+  <div class="media"><figure class="main"><div class="frame">
+          <img src="img/v1640534354521144.jpg" alt="Colonne droite / recherche (16:9)" width="900" height="506" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">Vidéo · 48 s</span></div>
+          <figcaption>Colonne droite / recherche (16:9)</figcaption></figure></div>
+  <div class="ad-foot">
+    <div class="headline"><small>GROUPEADDOHA.COM</small><b dir="auto">✨مشروع المستقبل بقلب مدينة العيون✨</b></div>
+    <span class="cta">En savoir plus</span>
+  </div>
+  <div class="ad-links"><a href="https://www.groupeaddoha.com/campagnes/%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%82%D8%A8%D9%84-webeuz/?utm_campaign=CAMPAGNE_ADDOHA_WEBEUZ_NOV26" target="_blank" rel="noopener">Page de destination ↗</a><a href="https://fb.me/1X89mU3MIbjkLhd" target="_blank" rel="noopener">Aperçu Facebook ↗</a></div>
+</article></div>
+  
+</section><section class="proj addoha" id="yacout">
+  <div class="proj-head">
+    <div><p class="eyebrow">Addoha · Tanger</p><h3>Al Yacout</h3></div>
+    <p class="count">1 pub au lancement</p>
+  </div>
+  <div class="lp"><span class="lp-label">Redirige vers</span><ul><li><a href="https://www.groupeaddoha.com/campagnes/%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%A7%D9%84%D9%8A%D9%80%D9%80%D9%80%D8%A7%D9%82%D9%88%D8%AA-webeuz/?utm_campaign=CAMPAGNE_ADDOHA_WEBEUZ_NOV26" target="_blank" rel="noopener" dir="auto">groupeaddoha.com/campagnes/مشروع-اليـــاقوت-webeuz/</a>
+        <span class="ok">Page en ligne · formulaire présent</span></li></ul></div>
+  <div class="check" role="note"><b>À valider avec le client</b><p>Le texte parle de <b dir="rtl">طريق البحيرة</b>, le nouveau visuel de <b dir="rtl">طريق العوامة</b>. Le prix concorde (450 000 DH).</p></div>
+  <div class="grid"><article class="ad addoha">
+  <header class="ad-head">
+    <span class="avatar" aria-hidden="true">A</span>
+    <div class="who"><b>Addoha</b><small>Sponsorisé</small></div>
+    <div class="chips"><span class="chip">Image</span><span class="chip new">Nouveaux visuels</span></div>
+  </header>
+  <p class="ad-name">Al Yacout - Visuel - NOV26</p>
+  <div class="caption">📍 مشروع الياقوت بطريق البحيرة:
+
+بمشروع الياقوت سارعوا للإستفادة من انطلاق شطر جديد من شقق مكونة من صالون، 3 غرف، مطبخ و 2 حمامات
+
+ب 450.000 درهم
+
+✓ محلات تجارية ابتداء من 50 مليون
+
+📞 سارعوا لملإ الاستمارة للاستفادة من عروضنا</div>
+  <div class="media"><figure class="main"><div class="frame">
+          <img src="img/f0052cc2c3ce.jpg" alt="Fil d&#x27;actualité (1:1)" width="900" height="900" loading="lazy"></div>
+          <figcaption>Fil d&#x27;actualité (1:1)</figcaption></figure><div class="others"><figure class="small"><div class="frame">
+          <img src="img/a8691dd9edf5.jpg" alt="Stories / Reels (9:16)" width="506" height="900" loading="lazy"></div>
+          <figcaption>Stories / Reels (9:16)</figcaption></figure></div></div>
+  <div class="ad-foot">
+    <div class="headline"><small>GROUPEADDOHA.COM</small><b dir="auto">أحسن المواقع عند مجموعة الضحى بمدينة طنجة 😍</b><span class="legal" dir="auto">طبقًا للقانون 09-08، يحق لك الوصول إلى بياناتك الشخصية وتصحيحها والاعتراض على معالجتها.</span></div>
+    <span class="cta">En savoir plus</span>
+  </div>
+  <div class="ad-links"><a href="https://www.groupeaddoha.com/campagnes/%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%A7%D9%84%D9%8A%D9%80%D9%80%D9%80%D8%A7%D9%82%D9%88%D8%AA-webeuz/?utm_campaign=CAMPAGNE_ADDOHA_WEBEUZ_NOV26" target="_blank" rel="noopener">Page de destination ↗</a><a href="https://fb.me/1X33UdyWVgx6ARp" target="_blank" rel="noopener">Aperçu Facebook ↗</a></div>
+</article></div>
+  
+</section><section class="proj addoha" id="hadaik-eco">
+  <div class="proj-head">
+    <div><p class="eyebrow">Addoha · Casablanca</p><h3>Hadaik Arrahma Eco</h3></div>
+    <p class="count">2 pubs au lancement</p>
+  </div>
+  <div class="lp"><span class="lp-label">Redirige vers</span><ul><li><a href="https://www.groupeaddoha.com/campagnes/%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%AD%D8%AF%D8%A7%D8%A6%D9%82-%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D8%A9-webeuz/?utm_campaign=CAMPAGNE_ADDOHA_WEBEUZ_NOV26" target="_blank" rel="noopener" dir="auto">groupeaddoha.com/campagnes/مشروع-حدائق-الرحمة-webeuz/</a>
+        <span class="ok">Page en ligne · formulaire présent</span></li></ul></div>
+  
+  <div class="grid"><article class="ad addoha">
+  <header class="ad-head">
+    <span class="avatar" aria-hidden="true">A</span>
+    <div class="who"><b>Addoha</b><small>Sponsorisé</small></div>
+    <div class="chips"><span class="chip">Image</span><span class="chip new">Nouvelle pub</span></div>
+  </header>
+  <p class="ad-name">Hadaik Arrahma Eco - Visuel - NOV26</p>
+  <div class="caption">استافدوا من شقق من المستوى الرفيع بموقع استراتيجي على شارع مولاي التهامي بالقرب من محطة الباصواي :
+
+✅صالون، 3 غرف، مطبخ و 2 حمامات
+
+✅ابتداء من 410.000 درهم
+
+✅المشروع مجهز بمصعد و يستفيد من برنامج دعم السكن بقيمة 70.000 درهم
+
+و بالقرب من العديد من المرافق:
+
+✅ مسجد، مدارس، حضانة، مركب ثقافي، مركب رياضي، مركز صحي، حمام و محلات تجارية
+📞 سارعوا لملإ الاستمارة للاستفادة من عروضنا</div>
+  <div class="media"><figure class="main"><div class="frame">
+          <img src="img/9be08967bac1.jpg" alt="Fil d&#x27;actualité (1:1)" width="900" height="900" loading="lazy"></div>
+          <figcaption>Fil d&#x27;actualité (1:1)</figcaption></figure><div class="others"><figure class="small"><div class="frame">
+          <img src="img/7ab9e819b03e.jpg" alt="Stories / Reels (9:16)" width="506" height="900" loading="lazy"></div>
+          <figcaption>Stories / Reels (9:16)</figcaption></figure></div></div>
+  <div class="ad-foot">
+    <div class="headline"><small>GROUPEADDOHA.COM</small><b dir="auto">الضحى بالدارالبيضاء: انطلاق شطر جديد من مشروع حدائق الرحمة</b><span class="legal" dir="auto">طبقًا للقانون 09-08، يحق لك الوصول إلى بياناتك الشخصية وتصحيحها والاعتراض على معالجتها.</span></div>
+    <span class="cta">En savoir plus</span>
+  </div>
+  <div class="ad-links"><a href="https://www.groupeaddoha.com/campagnes/%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%AD%D8%AF%D8%A7%D8%A6%D9%82-%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D8%A9-webeuz/?utm_campaign=CAMPAGNE_ADDOHA_WEBEUZ_NOV26" target="_blank" rel="noopener">Page de destination ↗</a><a href="https://fb.me/24n3MpG3XzFE9Bt" target="_blank" rel="noopener">Aperçu Facebook ↗</a></div>
+</article><article class="ad addoha">
+  <header class="ad-head">
+    <span class="avatar" aria-hidden="true">A</span>
+    <div class="who"><b>Addoha</b><small>Sponsorisé</small></div>
+    <div class="chips"><span class="chip">Vidéo</span></div>
+  </header>
+  <p class="ad-name">Hadaik Arrahma Eco - Video - NOV26</p>
+  <div class="caption">استافدوا من شقق من المستوى الرفيع بموقع استراتيجي على شارع مولاي التهامي بالقرب من محطة الباصواي :
+
+✅صالون، 3 غرف، مطبخ و 2 حمامات
+
+✅ابتداء من 410.000 درهم
+
+✅المشروع مجهز بمصعد و يستفيد من برنامج دعم السكن بقيمة 70.000 درهم
+
+و بالقرب من العديد من المرافق:
+
+✅ مسجد، مدارس، حضانة، مركب ثقافي، مركب رياضي، مركز صحي، حمام و محلات تجارية
+📞 سارعوا لملإ الاستمارة للاستفادة من عروضنا</div>
+  <div class="media"><figure class="main"><div class="frame">
+          <img src="img/v2260199984911415.jpg" alt="Colonne droite / recherche (16:9)" width="900" height="506" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">Vidéo · 53 s</span></div>
+          <figcaption>Colonne droite / recherche (16:9)</figcaption></figure></div>
+  <div class="ad-foot">
+    <div class="headline"><small>GROUPEADDOHA.COM</small><b dir="auto">الضحى بالدارالبيضاء: انطلاق شطر جديد من مشروع حدائق الرحمة</b></div>
+    <span class="cta">En savoir plus</span>
+  </div>
+  <div class="ad-links"><a href="https://www.groupeaddoha.com/campagnes/%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%AD%D8%AF%D8%A7%D8%A6%D9%82-%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D8%A9-webeuz/?utm_campaign=CAMPAGNE_ADDOHA_WEBEUZ_NOV26" target="_blank" rel="noopener">Page de destination ↗</a><a href="https://fb.me/1SfkCHSud1o3lMP" target="_blank" rel="noopener">Aperçu Facebook ↗</a></div>
+</article></div>
+  
+</section><section class="proj addoha" id="hadaik-ms">
+  <div class="proj-head">
+    <div><p class="eyebrow">Addoha · Casablanca</p><h3>Hadaik Arrahma MS</h3></div>
+    <p class="count">2 pubs au lancement</p>
+  </div>
+  <div class="lp"><span class="lp-label">Redirige vers</span><ul><li><a href="https://www.groupeaddoha.com/campagnes/%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%AD%D8%AF%D8%A7%D8%A6%D9%82-%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D8%A9-%D8%B4%D9%82%D9%82-%D9%85%D9%86-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D9%85%D8%AA%D9%88%D8%B3-2/?utm_campaign=CAMPAGNE_ADDOHA_WEBEUZ_NOV26" target="_blank" rel="noopener" dir="auto">groupeaddoha.com/campagnes/مشروع-حدائق-الرحمة-شقق-من-السكن-المتوس-2/</a>
+        <span class="ok">Page en ligne · formulaire présent</span></li></ul></div>
+  <div class="check" role="note"><b>À valider avec le client</b><p>Le texte annonce <b>615 000 DH</b> et <b>2 salles de bain</b>. Le nouveau visuel affiche <b>610 000 DH</b> et <b>3 salles de bain</b>.</p></div>
+  <div class="grid"><article class="ad addoha">
+  <header class="ad-head">
+    <span class="avatar" aria-hidden="true">A</span>
+    <div class="who"><b>Addoha</b><small>Sponsorisé</small></div>
+    <div class="chips"><span class="chip">Image</span><span class="chip new">Nouvelle pub</span></div>
+  </header>
+  <p class="ad-name">Hadaik Arrahma MS - Visuel - NOV26</p>
+  <div class="caption">Venez découvrir la qualité des finitions des Appartements Moyen Standing et l&#x27;emplacement stratégique du projet Hadaek Errahma sur boulevard Moulay Thami, face à la station de Busway
+✅ 3 Chambres + Salon + 2 SDB, à partir de 615 000 DH
+✅ Ascenseur et Parking
+💰 Éligible à l&#x27;Aide Directe de l&#x27;État de 70 000 DH
+📞Pour plus d’informations, complétez ce formulaire pour être recontacté par notre conseiller commercial</div>
+  <div class="media"><figure class="main"><div class="frame">
+          <img src="img/7cfd1af3e062.jpg" alt="Fil d&#x27;actualité (1:1)" width="900" height="900" loading="lazy"></div>
+          <figcaption>Fil d&#x27;actualité (1:1)</figcaption></figure><div class="others"><figure class="small"><div class="frame">
+          <img src="img/21e2a04e686f.jpg" alt="Stories / Reels (9:16)" width="506" height="900" loading="lazy"></div>
+          <figcaption>Stories / Reels (9:16)</figcaption></figure></div></div>
+  <div class="ad-foot">
+    <div class="headline"><small>GROUPEADDOHA.COM</small><b dir="auto">Visitez notre appartement témoin Hadaek Arrahma à Casablanca</b><span class="legal" dir="auto">Conformément à la loi 09-08, vous disposez d’un droit d’accès, de rectification et d’opposition au traitement de vos données personnelles.</span></div>
+    <span class="cta">En savoir plus</span>
+  </div>
+  <div class="ad-links"><a href="https://www.groupeaddoha.com/campagnes/%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%AD%D8%AF%D8%A7%D8%A6%D9%82-%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D8%A9-%D8%B4%D9%82%D9%82-%D9%85%D9%86-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D9%85%D8%AA%D9%88%D8%B3-2/?utm_campaign=CAMPAGNE_ADDOHA_WEBEUZ_NOV26" target="_blank" rel="noopener">Page de destination ↗</a><a href="https://fb.me/2lujzshJ8FDB4r6" target="_blank" rel="noopener">Aperçu Facebook ↗</a></div>
+</article><article class="ad addoha">
+  <header class="ad-head">
+    <span class="avatar" aria-hidden="true">A</span>
+    <div class="who"><b>Addoha</b><small>Sponsorisé</small></div>
+    <div class="chips"><span class="chip">Vidéo</span></div>
+  </header>
+  <p class="ad-name">Hadaik Arrahma MS - Video - NOV26</p>
+  <div class="caption">Venez découvrir la qualité des finitions des Appartements Moyen Standing et l&#x27;emplacement stratégique du projet Hadaek Errahma sur boulevard Moulay Thami, face à la station de Busway
+✅ 3 Chambres + Salon + 2 SDB, à partir de 615 000 DH
+✅ Ascenseur et Parking
+💰 Éligible à l&#x27;Aide Directe de l&#x27;État de 70 000 DH
+📞Pour plus d’informations, complétez ce formulaire pour être recontacté par notre conseiller commercial</div>
+  <div class="media"><figure class="main"><div class="frame">
+          <img src="img/v2137169293553672.jpg" alt="Colonne droite / recherche (16:9)" width="900" height="506" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">Vidéo · 46 s</span></div>
+          <figcaption>Colonne droite / recherche (16:9)</figcaption></figure></div>
+  <div class="ad-foot">
+    <div class="headline"><small>GROUPEADDOHA.COM</small><b dir="auto">Visitez notre appartement témoin Hadaek Arrahma à Casablanca</b></div>
+    <span class="cta">En savoir plus</span>
+  </div>
+  <div class="ad-links"><a href="https://www.groupeaddoha.com/campagnes/%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%AD%D8%AF%D8%A7%D8%A6%D9%82-%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D8%A9-%D8%B4%D9%82%D9%82-%D9%85%D9%86-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D9%85%D8%AA%D9%88%D8%B3-2/?utm_campaign=CAMPAGNE_ADDOHA_WEBEUZ_NOV26" target="_blank" rel="noopener">Page de destination ↗</a><a href="https://fb.me/299IrHgTMGy678L" target="_blank" rel="noopener">Aperçu Facebook ↗</a></div>
+</article></div>
+  
+</section><section class="proj addoha" id="hadaik-oujda">
+  <div class="proj-head">
+    <div><p class="eyebrow">Addoha · Oujda</p><h3>Hadaik Oujda</h3></div>
+    <p class="count">1 pub au lancement</p>
+  </div>
+  <div class="lp"><span class="lp-label">Redirige vers</span><ul><li><a href="https://www.groupeaddoha.com/campagnes/%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%AD%D8%AF%D8%A7%D8%A6%D9%82-%D9%88%D8%AC%D8%AF%D8%A9-webeuz/?utm_campaign=CAMPAGNE_ADDOHA_WEBEUZ_NOV26" target="_blank" rel="noopener" dir="auto">groupeaddoha.com/campagnes/مشروع-حدائق-وجدة-webeuz/</a>
+        <span class="ok">Page en ligne · formulaire présent</span></li></ul></div>
+  
+  <div class="grid"><article class="ad addoha">
+  <header class="ad-head">
+    <span class="avatar" aria-hidden="true">A</span>
+    <div class="who"><b>Addoha</b><small>Sponsorisé</small></div>
+    <div class="chips"><span class="chip">Image</span></div>
+  </header>
+  <p class="ad-name">Hadaik Oujda - Visuel - NOV26</p>
+  <div class="caption">✨مشروع حدائق وجدة✨
+شقق مكونة من صالون، 2 غرف، مطبخ و حمام ب 40,5 مليون
+شقق مكونة من صالون، 3 غرف، مطبخ و 2 حمامات ب 47,5 مليون
+مشروع مجهز بمصاعد وتيستافد من برنامج دعم السكن بقيمة 70.000 درهم
+📞 سارعوا لملإ الاستمارة للحصول على جميع المعلومات فالحين</div>
+  <div class="media"><figure class="main"><div class="frame">
+          <img src="img/ef682cdbcbf6.jpg" alt="Fil d&#x27;actualité (1:1)" width="900" height="900" loading="lazy"></div>
+          <figcaption>Fil d&#x27;actualité (1:1)</figcaption></figure><div class="others"><figure class="small"><div class="frame">
+          <img src="img/d2194e2d8f08.jpg" alt="Stories / Reels (9:16)" width="506" height="900" loading="lazy"></div>
+          <figcaption>Stories / Reels (9:16)</figcaption></figure></div></div>
+  <div class="ad-foot">
+    <div class="headline"><small>GROUPEADDOHA.COM</small><b dir="auto">استافدوا من ثمن خيالي بقلب مدينة وجدة</b><span class="legal" dir="auto">طبقًا للقانون 09-08، يحق لك الوصول إلى بياناتك الشخصية وتصحيحها والاعتراض على معالجتها.</span></div>
+    <span class="cta">En savoir plus</span>
+  </div>
+  <div class="ad-links"><a href="https://www.groupeaddoha.com/campagnes/%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%AD%D8%AF%D8%A7%D8%A6%D9%82-%D9%88%D8%AC%D8%AF%D8%A9-webeuz/?utm_campaign=CAMPAGNE_ADDOHA_WEBEUZ_NOV26" target="_blank" rel="noopener">Page de destination ↗</a><a href="https://fb.me/2XSdxIiIwLyg4qu" target="_blank" rel="noopener">Aperçu Facebook ↗</a></div>
+</article></div>
+  
+</section><section class="proj addoha" id="nour">
+  <div class="proj-head">
+    <div><p class="eyebrow">Addoha · Casablanca</p><h3>Nour Lissasfa</h3></div>
+    <p class="count">2 pubs au lancement</p>
+  </div>
+  <div class="lp"><span class="lp-label">Redirige vers</span><ul><li><a href="https://www.groupeaddoha.com/campagnes/%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D9%86%D9%88%D8%B1-%D9%84%D9%8A%D8%B3%D8%A7%D8%B3%D9%81%D8%A9-webeuz/?utm_campaign=CAMPAGNE_ADDOHA_WEBEUZ_NOV26" target="_blank" rel="noopener" dir="auto">groupeaddoha.com/campagnes/مشروع-نور-ليساسفة-webeuz/</a>
+        <span class="ok">Page en ligne · formulaire présent</span></li></ul></div>
+  
+  <div class="grid"><article class="ad addoha">
+  <header class="ad-head">
+    <span class="avatar" aria-hidden="true">A</span>
+    <div class="who"><b>Addoha</b><small>Sponsorisé</small></div>
+    <div class="chips"><span class="chip">Image</span><span class="chip new">Nouvelle pub</span></div>
+  </header>
+  <p class="ad-name">Nour Lissasfa - Visuel - NOV26</p>
+  <div class="caption">✨مشروع نور ليساسفة✨
+شقق ممتازة مكونة من صالون، 3 غرف، مطبخ و2 حمامات
+ابتداءً من 360.000 درهم
+✔️ مشروع مجهز بالمصاعد
+✔️ مؤهل للدعم المباشر للسكن بقيمة 70.000 درهم
+📞 سارعوا لملإ الاستمارة للاستفادة من عروضنا</div>
+  <div class="media"><figure class="main"><div class="frame">
+          <img src="img/9b7aa23ef5c0.jpg" alt="Fil d&#x27;actualité (1:1)" width="900" height="900" loading="lazy"></div>
+          <figcaption>Fil d&#x27;actualité (1:1)</figcaption></figure><div class="others"><figure class="small"><div class="frame">
+          <img src="img/55300eacda18.jpg" alt="Stories / Reels (9:16)" width="506" height="900" loading="lazy"></div>
+          <figcaption>Stories / Reels (9:16)</figcaption></figure></div></div>
+  <div class="ad-foot">
+    <div class="headline"><small>GROUPEADDOHA.COM</small><b dir="auto">جديد الضحى بمدينة الدارالبيضاء 📣</b><span class="legal" dir="auto">طبقًا للقانون 09-08، يحق لك الوصول إلى بياناتك الشخصية وتصحيحها والاعتراض على معالجتها.</span></div>
+    <span class="cta">En savoir plus</span>
+  </div>
+  <div class="ad-links"><a href="https://www.groupeaddoha.com/campagnes/%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D9%86%D9%88%D8%B1-%D9%84%D9%8A%D8%B3%D8%A7%D8%B3%D9%81%D8%A9-webeuz/?utm_campaign=CAMPAGNE_ADDOHA_WEBEUZ_NOV26" target="_blank" rel="noopener">Page de destination ↗</a><a href="https://fb.me/1UGGXwrvZvucN8P" target="_blank" rel="noopener">Aperçu Facebook ↗</a></div>
+</article><article class="ad addoha">
+  <header class="ad-head">
+    <span class="avatar" aria-hidden="true">A</span>
+    <div class="who"><b>Addoha</b><small>Sponsorisé</small></div>
+    <div class="chips"><span class="chip">Vidéo</span></div>
+  </header>
+  <p class="ad-name">Nour Lissasfa - Video - NOV26</p>
+  <div class="caption">✨مشروع نور ليساسفة✨
+شقق ممتازة مكونة من صالون، 3 غرف، مطبخ و2 حمامات
+ابتداءً من 360.000 درهم
+✔️ مشروع مجهز بالمصاعد
+✔️ مؤهل للدعم المباشر للسكن بقيمة 70.000 درهم
+📞 سارعوا لملإ الاستمارة للاستفادة من عروضنا</div>
+  <div class="media"><figure class="main"><div class="frame">
+          <img src="img/v1115470211304235.jpg" alt="Colonne droite / recherche (16:9)" width="900" height="506" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">Vidéo · 44 s</span></div>
+          <figcaption>Colonne droite / recherche (16:9)</figcaption></figure></div>
+  <div class="ad-foot">
+    <div class="headline"><small>GROUPEADDOHA.COM</small><b dir="auto">جديد الضحى بمدينة الدارالبيضاء 📣</b></div>
+    <span class="cta">En savoir plus</span>
+  </div>
+  <div class="ad-links"><a href="https://www.groupeaddoha.com/campagnes/%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D9%86%D9%88%D8%B1-%D9%84%D9%8A%D8%B3%D8%A7%D8%B3%D9%81%D8%A9-webeuz/?utm_campaign=CAMPAGNE_ADDOHA_WEBEUZ_NOV26" target="_blank" rel="noopener">Page de destination ↗</a><a href="https://fb.me/1XhgeK9rtBSY1x9" target="_blank" rel="noopener">Aperçu Facebook ↗</a></div>
+</article></div>
+  
+</section><section class="proj addoha" id="pdm">
+  <div class="proj-head">
+    <div><p class="eyebrow">Addoha · Marrakech</p><h3>Portes de Marrakech</h3></div>
+    <p class="count">3 pubs au lancement</p>
+  </div>
+  <div class="lp"><span class="lp-label">Redirige vers</span><ul><li><a href="https://www.groupeaddoha.com/campagnes/%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%A3%D8%A8%D9%88%D8%A7%D8%A8-%D9%85%D8%B1%D8%A7%D9%83%D8%B4-%D8%B4%D9%82%D9%82-%D9%85%D9%86-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D9%85%D8%AA%D9%88%D8%B3%D8%B7-3/?utm_campaign=CAMPAGNE_ADDOHA_WEBEUZ_NOV26" target="_blank" rel="noopener" dir="auto">groupeaddoha.com/campagnes/مشروع-أبواب-مراكش-شقق-من-السكن-المتوسط-3/</a>
+        <span class="ok">Page en ligne · formulaire présent</span></li></ul></div>
+  <div class="check" role="note"><b>À valider avec le client</b><p>Le nouveau visuel affiche <b>450 000 DH</b>. Le texte Eco annonce <b>415.000 DH</b> et le texte MS (français) <b>515 000 DH</b>.</p></div>
+  <div class="grid"><article class="ad addoha">
+  <header class="ad-head">
+    <span class="avatar" aria-hidden="true">A</span>
+    <div class="who"><b>Addoha</b><small>Sponsorisé</small></div>
+    <div class="chips"><span class="chip">Image</span><span class="chip new">Nouvelle pub</span></div>
+  </header>
+  <p class="ad-name">Portes de Marrakech Eco - Visuel - NOV26</p>
+  <div class="caption">انطلاق تسويق شطر جديد بأبواب مراكش
+
+شقق ممتازة مكونة من صالون، 3 غرف، مطبخ و 2 حمامات
+
+هاد المشروع مجهز بمصاعد و مرآب.
+✅ابتداء من 415.000 درهم
+
+مؤهل لدعم السكن بقيمة 70000 درهم✅
+
+📞 سارعوا لملإ الاستمارة للاستفادة من عروضنا</div>
+  <div class="media"><figure class="main"><div class="frame">
+          <img src="img/222b09d4354c.jpg" alt="Fil d&#x27;actualité (1:1)" width="900" height="900" loading="lazy"></div>
+          <figcaption>Fil d&#x27;actualité (1:1)</figcaption></figure><div class="others"><figure class="small"><div class="frame">
+          <img src="img/46da8bfb3880.jpg" alt="Stories / Reels (9:16)" width="506" height="900" loading="lazy"></div>
+          <figcaption>Stories / Reels (9:16)</figcaption></figure></div></div>
+  <div class="ad-foot">
+    <div class="headline"><small>GROUPEADDOHA.COM</small><b dir="auto">استافدوا من عروض الضحى بمدينة مراكش</b><span class="legal" dir="auto">طبقًا للقانون 09-08، يحق لك الوصول إلى بياناتك الشخصية وتصحيحها والاعتراض على معالجتها.</span></div>
+    <span class="cta">En savoir plus</span>
+  </div>
+  <div class="ad-links"><a href="https://www.groupeaddoha.com/campagnes/%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%A3%D8%A8%D9%88%D8%A7%D8%A8-%D9%85%D8%B1%D8%A7%D9%83%D8%B4-%D8%B4%D9%82%D9%82-%D9%85%D9%86-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D9%85%D8%AA%D9%88%D8%B3%D8%B7-3/?utm_campaign=CAMPAGNE_ADDOHA_WEBEUZ_NOV26" target="_blank" rel="noopener">Page de destination ↗</a><a href="https://fb.me/27AOV2Ku9asd9ep" target="_blank" rel="noopener">Aperçu Facebook ↗</a></div>
+</article><article class="ad addoha">
+  <header class="ad-head">
+    <span class="avatar" aria-hidden="true">A</span>
+    <div class="who"><b>Addoha</b><small>Sponsorisé</small></div>
+    <div class="chips"><span class="chip">Vidéo</span></div>
+  </header>
+  <p class="ad-name">Portes de Marrakech Eco - Video - NOV26</p>
+  <div class="caption">انطلاق تسويق شطر جديد بأبواب مراكش
+
+شقق ممتازة مكونة من صالون، 3 غرف، مطبخ و 2 حمامات
+
+هاد المشروع مجهز بمصاعد و مرآب.
+✅ابتداء من 415.000 درهم
+
+مؤهل لدعم السكن بقيمة 70000 درهم✅
+
+📞 سارعوا لملإ الاستمارة للاستفادة من عروضنا</div>
+  <div class="media"><figure class="main"><div class="frame">
+          <img src="img/v984866784170204.jpg" alt="Colonne droite / recherche (16:9)" width="900" height="506" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">Vidéo · 32 s</span></div>
+          <figcaption>Colonne droite / recherche (16:9)</figcaption></figure></div>
+  <div class="ad-foot">
+    <div class="headline"><small>GROUPEADDOHA.COM</small><b dir="auto">استافدوا من عروض الضحى بمدينة مراكش</b></div>
+    <span class="cta">En savoir plus</span>
+  </div>
+  <div class="ad-links"><a href="https://www.groupeaddoha.com/campagnes/%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%A3%D8%A8%D9%88%D8%A7%D8%A8-%D9%85%D8%B1%D8%A7%D9%83%D8%B4-%D8%B4%D9%82%D9%82-%D9%85%D9%86-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D9%85%D8%AA%D9%88%D8%B3%D8%B7-3/?utm_campaign=CAMPAGNE_ADDOHA_WEBEUZ_NOV26" target="_blank" rel="noopener">Page de destination ↗</a><a href="https://fb.me/27ZBXQAMkkkzr7B" target="_blank" rel="noopener">Aperçu Facebook ↗</a></div>
+</article><article class="ad addoha">
+  <header class="ad-head">
+    <span class="avatar" aria-hidden="true">A</span>
+    <div class="who"><b>Addoha</b><small>Sponsorisé</small></div>
+    <div class="chips"><span class="chip">Vidéo</span></div>
+  </header>
+  <p class="ad-name">Portes de Marrakech MS - Video - NOV26</p>
+  <div class="caption">Les Portes de Marrakech :
+
+Appartements composés de 3 chambres, salon, cuisine et 2 SDB, avec ascenseur et parking.
+
+A partir de 515 000 DH
+
+Un projet doté de tous les équipements urbains.
+
+Bénéficie de l&#x27;aide directe au logement = 70 000 DH
+
+Pour plus d’informations, complétez ce formulaire pour être recontacté par notre conseiller commercial</div>
+  <div class="media"><figure class="main"><div class="frame">
+          <img src="img/v2114752502500593.jpg" alt="Colonne droite / recherche (16:9)" width="900" height="506" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">Vidéo · 47 s</span></div>
+          <figcaption>Colonne droite / recherche (16:9)</figcaption></figure></div>
+  <div class="ad-foot">
+    <div class="headline"><small>GROUPEADDOHA.COM</small><b dir="auto">Profitez du lancement de commercialisation de la nouvelle tranche Les Portes de Marrakech</b></div>
+    <span class="cta">En savoir plus</span>
+  </div>
+  <div class="ad-links"><a href="https://www.groupeaddoha.com/campagnes/%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%A3%D8%A8%D9%88%D8%A7%D8%A8-%D9%85%D8%B1%D8%A7%D9%83%D8%B4-%D8%B4%D9%82%D9%82-%D9%85%D9%86-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D9%85%D8%AA%D9%88%D8%B3%D8%B7-3/?utm_campaign=CAMPAGNE_ADDOHA_WEBEUZ_NOV26" target="_blank" rel="noopener">Page de destination ↗</a><a href="https://fb.me/24EAjaTjZ06r44I" target="_blank" rel="noopener">Aperçu Facebook ↗</a></div>
+</article></div>
+  
+</section><section class="proj addoha" id="sable">
+  <div class="proj-head">
+    <div><p class="eyebrow">Addoha · Tanger</p><h3>Sable d&#x27;Or</h3></div>
+    <p class="count">1 pub au lancement</p>
+  </div>
+  <div class="lp"><span class="lp-label">Redirige vers</span><ul><li><a href="https://www.groupeaddoha.com/campagnes/%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%B3%D8%A7%D8%A8%D9%84-%D8%AF%D9%88%D8%B1-webeuz/?utm_campaign=CAMPAGNE_ADDOHA_WEBEUZ_NOV26" target="_blank" rel="noopener" dir="auto">groupeaddoha.com/campagnes/مشروع-سابل-دور-webeuz/</a>
+        <span class="ok">Page en ligne · formulaire présent</span></li></ul></div>
+  
+  <div class="grid"><article class="ad addoha">
+  <header class="ad-head">
+    <span class="avatar" aria-hidden="true">A</span>
+    <div class="who"><b>Addoha</b><small>Sponsorisé</small></div>
+    <div class="chips"><span class="chip">Image</span></div>
+  </header>
+  <p class="ad-name">Sable d&#x27;Or - Visuel - NOV26</p>
+  <div class="caption">✨ مشروع سابل دور✨
+🏡 شقق مكونة من صالون، 2 غرف، مطبخ و حمام
+ابتداءً من 45 مليون ✓
+✓ هاد المشروع مؤهل لدعم السكن بقيمة 70000 درهم
+📞 سارعوا لملإ الاستمارة للاستفادة من عروضنا</div>
+  <div class="media"><figure class="main"><div class="frame">
+          <img src="img/a523f8dd2ff3.jpg" alt="Fil d&#x27;actualité (1:1)" width="900" height="900" loading="lazy"></div>
+          <figcaption>Fil d&#x27;actualité (1:1)</figcaption></figure><div class="others"><figure class="small"><div class="frame">
+          <img src="img/6abb8277cd04.jpg" alt="Stories / Reels (9:16)" width="506" height="900" loading="lazy"></div>
+          <figcaption>Stories / Reels (9:16)</figcaption></figure></div></div>
+  <div class="ad-foot">
+    <div class="headline"><small>GROUPEADDOHA.COM</small><b dir="auto">آخر فرصة عند الضحى بمدينة طنجة على شاطئ البحر</b><span class="legal" dir="auto">طبقًا للقانون 09-08، يحق لك الوصول إلى بياناتك الشخصية وتصحيحها والاعتراض على معالجتها.</span></div>
+    <span class="cta">En savoir plus</span>
+  </div>
+  <div class="ad-links"><a href="https://www.groupeaddoha.com/campagnes/%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%B3%D8%A7%D8%A8%D9%84-%D8%AF%D9%88%D8%B1-webeuz/?utm_campaign=CAMPAGNE_ADDOHA_WEBEUZ_NOV26" target="_blank" rel="noopener">Page de destination ↗</a><a href="https://fb.me/1X9oQfgW1crgNBU" target="_blank" rel="noopener">Aperçu Facebook ↗</a></div>
+</article></div>
+  
+</section>
+  <div class="brand-band coralia"><h2>Coralia</h2><p>12 pubs · 4 projets</p></div>
+  <section class="proj coralia" id="zaers">
+  <div class="proj-head">
+    <div><p class="eyebrow">Coralia · Région de Rabat</p><h3>Les Résidences des Zaërs</h3></div>
+    <p class="count">3 pubs au lancement</p>
+  </div>
+  <div class="lp"><span class="lp-label">Redirige vers</span><ul><li><a href="https://coraliaimmobilier.com/campagnes/les-residences-des-zaers-webeuz/?utm_campaign=CAMPAGNE_CORALIA_WEBEUZ_NOV26" target="_blank" rel="noopener" dir="auto">coraliaimmobilier.com/campagnes/les-residences-des-zaers-webeuz/</a>
+        <span class="ok">Page en ligne · formulaire présent</span></li></ul></div>
+  
+  <div class="grid"><article class="ad coralia">
+  <header class="ad-head">
+    <span class="avatar" aria-hidden="true">C</span>
+    <div class="who"><b>Coralia</b><small>Sponsorisé</small></div>
+    <div class="chips"><span class="chip">Vidéo</span><span class="chip new">Nouveau prix</span></div>
+  </header>
+  <p class="ad-name">Zaers - Video - NOV26</p>
+  <div class="caption">Une résidence fermée avec piscines située à quelques minutes d’El Menzeh dans la région de Rabat, au cœur d’un environnement paisible et verdoyant. 🌿
+
+✅Appartements à partir de 505 000 DH
+✅ Éligible à l&#x27;aide directe de l&#x27;État de 70 000 DH.
+
+Pour plus d’informations, complétez ce formulaire pour être recontacté par notre conseiller commercial</div>
+  <div class="media"><figure class="main"><div class="frame">
+          <img src="img/v1461451505946176.jpg" alt="Colonne droite / recherche (16:9)" width="848" height="480" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">Vidéo · 46 s</span></div>
+          <figcaption>Colonne droite / recherche (16:9)</figcaption></figure></div>
+  <div class="ad-foot">
+    <div class="headline"><small>CORALIAIMMOBILIER.COM</small><b dir="auto">Profitez des offres exceptionnelles aux Résidences des Zaërs</b></div>
+    <span class="cta">En savoir plus</span>
+  </div>
+  <div class="ad-links"><a href="https://coraliaimmobilier.com/campagnes/les-residences-des-zaers-webeuz/?utm_campaign=CAMPAGNE_CORALIA_WEBEUZ_NOV26" target="_blank" rel="noopener">Page de destination ↗</a><a href="https://fb.me/27xwCdu0Wj5Fr6T" target="_blank" rel="noopener">Aperçu Facebook ↗</a></div>
+</article><article class="ad coralia">
+  <header class="ad-head">
+    <span class="avatar" aria-hidden="true">C</span>
+    <div class="who"><b>Coralia</b><small>Sponsorisé</small></div>
+    <div class="chips"><span class="chip">Image</span><span class="chip new">Nouveau visuel + prix</span></div>
+  </header>
+  <p class="ad-name">Zaers - Visuel - NOV26</p>
+  <div class="caption">Une résidence fermée avec piscines située à quelques minutes d’El Menzeh dans la région de Rabat, au cœur d’un environnement paisible et verdoyant. 🌿
+
+✅Appartements à partir de 505 000 DH
+✅ Éligible à l&#x27;aide directe de l&#x27;État de 70 000 DH.
+
+Pour plus d’informations, complétez ce formulaire pour être recontacté par notre conseiller commercial</div>
+  <div class="media"><figure class="main"><div class="frame">
+          <img src="img/5fb111f69a69.jpg" alt="Fil d&#x27;actualité (1:1)" width="900" height="900" loading="lazy"></div>
+          <figcaption>Fil d&#x27;actualité (1:1)</figcaption></figure><div class="others"><figure class="small"><div class="frame">
+          <img src="img/059bcef14b48.jpg" alt="Stories / Reels (9:16)" width="506" height="900" loading="lazy"></div>
+          <figcaption>Stories / Reels (9:16)</figcaption></figure></div></div>
+  <div class="ad-foot">
+    <div class="headline"><small>CORALIAIMMOBILIER.COM</small><b dir="auto">Profitez des offres exceptionnelles aux Résidences des Zaërs</b><span class="legal" dir="auto">Conformément à la loi 09-08, vous disposez d’un droit d’accès, de rectification et d’opposition au traitement de vos données personnelles.</span></div>
+    <span class="cta">En savoir plus</span>
+  </div>
+  <div class="ad-links"><a href="https://coraliaimmobilier.com/campagnes/les-residences-des-zaers-webeuz/?utm_campaign=CAMPAGNE_CORALIA_WEBEUZ_NOV26" target="_blank" rel="noopener">Page de destination ↗</a><a href="https://fb.me/36zGbvp6sHvmmYl" target="_blank" rel="noopener">Aperçu Facebook ↗</a></div>
+</article><article class="ad coralia">
+  <header class="ad-head">
+    <span class="avatar" aria-hidden="true">C</span>
+    <div class="who"><b>Coralia</b><small>Sponsorisé</small></div>
+    <div class="chips"><span class="chip">Image</span><span class="chip new">Nouveau visuel + prix</span></div>
+  </header>
+  <p class="ad-name">Zaers - Visuel 2 - NOV26</p>
+  <div class="caption">Une résidence fermée avec piscines située à quelques minutes d’El Menzeh dans la région de Rabat, au cœur d’un environnement paisible et verdoyant. 🌿
+
+✅Appartements à partir de 505 000 DH
+✅ Éligible à l&#x27;aide directe de l&#x27;État de 70 000 DH.
+
+Pour plus d’informations, complétez ce formulaire pour être recontacté par notre conseiller commercial</div>
+  <div class="media"><figure class="main"><div class="frame">
+          <img src="img/5fb111f69a69.jpg" alt="Fil d&#x27;actualité (1:1)" width="900" height="900" loading="lazy"></div>
+          <figcaption>Fil d&#x27;actualité (1:1)</figcaption></figure><div class="others"><figure class="small"><div class="frame">
+          <img src="img/059bcef14b48.jpg" alt="Stories / Reels (9:16)" width="506" height="900" loading="lazy"></div>
+          <figcaption>Stories / Reels (9:16)</figcaption></figure><figure class="small"><div class="frame">
+          <img src="img/c1c4bae45054.jpg" alt="Colonne droite / recherche (16:9)" width="900" height="506" loading="lazy"></div>
+          <figcaption>Colonne droite / recherche (16:9)</figcaption></figure></div></div>
+  <div class="ad-foot">
+    <div class="headline"><small>CORALIAIMMOBILIER.COM</small><b dir="auto">Profitez des offres exceptionnelles aux Résidences des Zaërs</b><span class="legal" dir="auto">Conformément à la loi 09-08, vous disposez d’un droit d’accès, de rectification et d’opposition au traitement de vos données personnelles.</span></div>
+    <span class="cta">En savoir plus</span>
+  </div>
+  <div class="ad-links"><a href="https://coraliaimmobilier.com/campagnes/les-residences-des-zaers-webeuz/?utm_campaign=CAMPAGNE_CORALIA_WEBEUZ_NOV26" target="_blank" rel="noopener">Page de destination ↗</a><a href="https://fb.me/2DvczeUqxGAMcvB" target="_blank" rel="noopener">Aperçu Facebook ↗</a></div>
+</article></div>
+  <details class="paused"><summary>2 pubs en pause, ne diffusera pas</summary><ul><li><b>Zaers - Carrousel - NOV26</b> - Les images affichent encore l’ancien prix (470 000 DH).</li><li><b>Zaers - Carrousel - NOV26 - V2</b> - Refusée par Meta : format non pris en charge.</li></ul></details>
+</section><section class="proj coralia" id="sidi-rahal">
+  <div class="proj-head">
+    <div><p class="eyebrow">Coralia · Sidi Rahal</p><h3>La Perle de Sidi Rahal</h3></div>
+    <p class="count">3 pubs au lancement</p>
+  </div>
+  <div class="lp"><span class="lp-label">Redirige vers</span><ul><li><a href="https://coraliaimmobilier.com/campagnes/la-perle-de-sidi-rahal-webeuz/?utm_campaign=CAMPAGNE_CORALIA_WEBEUZ_NOV26" target="_blank" rel="noopener" dir="auto">coraliaimmobilier.com/campagnes/la-perle-de-sidi-rahal-webeuz/</a>
+        <span class="ok">Page en ligne · formulaire présent</span></li></ul></div>
+  <div class="check" role="note"><b>À valider avec le client</b><p>La pub <b>Sidi Rahal - Video 2</b> semble reprendre la vidéo déjà diffusée (même durée de 42 s, mêmes images). À confirmer avec le client, sinon on la retire.</p></div>
+  <div class="grid"><article class="ad coralia">
+  <header class="ad-head">
+    <span class="avatar" aria-hidden="true">C</span>
+    <div class="who"><b>Coralia</b><small>Sponsorisé</small></div>
+    <div class="chips"><span class="chip">Vidéo</span><span class="chip new">Nouvelle pub</span></div>
+  </header>
+  <p class="ad-name">Sidi Rahal - Video 2 - NOV26</p>
+  <div class="caption">La seule résidence pieds dans l’eau à quelques minutes de Casablanca :
+
+✓ Appartements de Haut Standing à partir de 895 000 DH
+✓ Accès direct à la plage
+✓ Résidence fermée avec piscine
+✓ Espaces verts
+✓ Ascenseurs
+✓ Parking sous-sol
+
+Pour plus d’informations, complétez ce formulaire pour être recontacté par notre conseiller commercial</div>
+  <div class="media"><figure class="main"><div class="frame">
+          <img src="img/v2615556732204505.jpg" alt="Colonne droite / recherche (16:9)" width="900" height="506" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">Vidéo · 42 s</span></div>
+          <figcaption>Colonne droite / recherche (16:9)</figcaption></figure></div>
+  <div class="ad-foot">
+    <div class="headline"><small>CORALIAIMMOBILIER.COM</small><b dir="auto">La Perle de Sidi Rahal by Coralia Premium. 🌞🌊</b></div>
+    <span class="cta">En savoir plus</span>
+  </div>
+  <div class="ad-links"><a href="https://coraliaimmobilier.com/campagnes/la-perle-de-sidi-rahal-webeuz/?utm_campaign=CAMPAGNE_CORALIA_WEBEUZ_NOV26" target="_blank" rel="noopener">Page de destination ↗</a><a href="https://fb.me/2C9I9DvOHHztIV9" target="_blank" rel="noopener">Aperçu Facebook ↗</a></div>
+</article><article class="ad coralia">
+  <header class="ad-head">
+    <span class="avatar" aria-hidden="true">C</span>
+    <div class="who"><b>Coralia</b><small>Sponsorisé</small></div>
+    <div class="chips"><span class="chip">Vidéo</span></div>
+  </header>
+  <p class="ad-name">Sidi Rahal - Video - NOV26</p>
+  <div class="caption">La seule résidence pieds dans l’eau à quelques minutes de Casablanca :
+
+✓ Appartements de Haut Standing à partir de 895 000 DH
+✓ Accès direct à la plage
+✓ Résidence fermée avec piscine
+✓ Espaces verts
+✓ Ascenseurs
+✓ Parking sous-sol
+
+Pour plus d’informations, complétez ce formulaire pour être recontacté par notre conseiller commercial</div>
+  <div class="media"><figure class="main"><div class="frame">
+          <img src="img/v2396729837753200.jpg" alt="Colonne droite / recherche (16:9)" width="900" height="506" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">Vidéo · 42 s</span></div>
+          <figcaption>Colonne droite / recherche (16:9)</figcaption></figure></div>
+  <div class="ad-foot">
+    <div class="headline"><small>CORALIAIMMOBILIER.COM</small><b dir="auto">La Perle de Sidi Rahal by Coralia Premium. 🌞🌊</b></div>
+    <span class="cta">En savoir plus</span>
+  </div>
+  <div class="ad-links"><a href="https://coraliaimmobilier.com/campagnes/la-perle-de-sidi-rahal-webeuz/?utm_campaign=CAMPAGNE_CORALIA_WEBEUZ_NOV26" target="_blank" rel="noopener">Page de destination ↗</a><a href="https://fb.me/2cF0v5C7S9zVdqb" target="_blank" rel="noopener">Aperçu Facebook ↗</a></div>
+</article><article class="ad coralia">
+  <header class="ad-head">
+    <span class="avatar" aria-hidden="true">C</span>
+    <div class="who"><b>Coralia</b><small>Sponsorisé</small></div>
+    <div class="chips"><span class="chip">Image</span></div>
+  </header>
+  <p class="ad-name">Sidi Rahal - Visuel - NOV26</p>
+  <div class="caption">La seule résidence pieds dans l’eau à quelques minutes de Casablanca :
+
+✓ Appartements de Haut Standing à partir de 895 000 DH
+✓ Accès direct à la plage
+✓ Résidence fermée avec piscine
+✓ Espaces verts
+✓ Ascenseurs
+✓ Parking sous-sol
+
+Pour plus d’informations, complétez ce formulaire pour être recontacté par notre conseiller commercial</div>
+  <div class="media"><figure class="main"><div class="frame">
+          <img src="img/baf4ecaf3148.jpg" alt="Fil d&#x27;actualité (1:1)" width="900" height="900" loading="lazy"></div>
+          <figcaption>Fil d&#x27;actualité (1:1)</figcaption></figure><div class="others"><figure class="small"><div class="frame">
+          <img src="img/c96861f36172.jpg" alt="Stories / Reels (9:16)" width="506" height="900" loading="lazy"></div>
+          <figcaption>Stories / Reels (9:16)</figcaption></figure></div></div>
+  <div class="ad-foot">
+    <div class="headline"><small>CORALIAIMMOBILIER.COM</small><b dir="auto">La Perle de Sidi Rahal by Coralia Premium. 🌞🌊</b><span class="legal" dir="auto">Conformément à la loi 09-08, vous disposez d’un droit d’accès, de rectification et d’opposition au traitement de vos données personnelles.</span></div>
+    <span class="cta">En savoir plus</span>
+  </div>
+  <div class="ad-links"><a href="https://coraliaimmobilier.com/campagnes/la-perle-de-sidi-rahal-webeuz/?utm_campaign=CAMPAGNE_CORALIA_WEBEUZ_NOV26" target="_blank" rel="noopener">Page de destination ↗</a><a href="https://fb.me/1XMicLcgszXcn8T" target="_blank" rel="noopener">Aperçu Facebook ↗</a></div>
+</article></div>
+  
+</section><section class="proj coralia" id="islane">
+  <div class="proj-head">
+    <div><p class="eyebrow">Coralia · Agadir</p><h3>Islane</h3></div>
+    <p class="count">3 pubs au lancement</p>
+  </div>
+  <div class="lp"><span class="lp-label">Redirige vers</span><ul><li><a href="https://coraliaimmobilier.com/campagnes/islane-agadir-webeuz/?utm_campaign=CAMPAGNE_CORALIA_WEBEUZ_NOV26" target="_blank" rel="noopener" dir="auto">coraliaimmobilier.com/campagnes/islane-agadir-webeuz/</a>
+        <span class="ok">Page en ligne · formulaire présent</span></li></ul></div>
+  
+  <div class="grid"><article class="ad coralia">
+  <header class="ad-head">
+    <span class="avatar" aria-hidden="true">C</span>
+    <div class="who"><b>Coralia</b><small>Sponsorisé</small></div>
+    <div class="chips"><span class="chip">Carrousel</span></div>
+  </header>
+  <p class="ad-name">Islane - Carrousel - NOV26</p>
+  <div class="caption">Islane by Coralia Premium, profitez d’appartements de Haut Standing dans un emplacement exceptionnel :
+✅Réception, salon, 3 chambres, 3 SDB et 3 terrasses
+✅À partir de 1 200 000 DH.
+✅À 15 min de la plage et à 10 min de l’aéroport.
+
+Pour plus d’informations, complétez ce formulaire pour être recontacté par notre conseiller commercial</div>
+  <div class="carousel" role="list" aria-label="Cartes du carrousel"><figure class="car"><img src="img/car_a1a6b98161c3.jpg" alt="Carte 1 du carrousel" width="720" height="900" loading="lazy">
+          <figcaption dir="auto">Islane by Coralia Premium</figcaption></figure><figure class="car"><img src="img/car_2b285b240f64.jpg" alt="Carte 2 du carrousel" width="720" height="900" loading="lazy">
+          <figcaption dir="auto">Islane by Coralia Premium</figcaption></figure><figure class="car"><img src="img/car_cf6e4d49c87e.jpg" alt="Carte 3 du carrousel" width="720" height="900" loading="lazy">
+          <figcaption dir="auto">Islane by Coralia Premium</figcaption></figure><figure class="car"><img src="img/car_46be9bd29ce4.jpg" alt="Carte 4 du carrousel" width="720" height="900" loading="lazy">
+          <figcaption dir="auto">Islane by Coralia Premium</figcaption></figure></div><p class="fmt-note">4 cartes, faire défiler</p>
+  <div class="ad-foot">
+    <div class="headline"><small>CORALIAIMMOBILIER.COM</small><b dir="auto">Coralia</b></div>
+    <span class="cta">En savoir plus</span>
+  </div>
+  <div class="ad-links"><a href="https://coraliaimmobilier.com/campagnes/islane-agadir-webeuz/?utm_campaign=CAMPAGNE_CORALIA_WEBEUZ_NOV26" target="_blank" rel="noopener">Page de destination ↗</a><a href="https://fb.me/2FZ2Mr1PyQnEqO3" target="_blank" rel="noopener">Aperçu Facebook ↗</a></div>
+</article><article class="ad coralia">
+  <header class="ad-head">
+    <span class="avatar" aria-hidden="true">C</span>
+    <div class="who"><b>Coralia</b><small>Sponsorisé</small></div>
+    <div class="chips"><span class="chip">Vidéo</span></div>
+  </header>
+  <p class="ad-name">Islane - Video - NOV26</p>
+  <div class="caption">Islane by Coralia Premium, profitez d’appartements de Haut Standing dans un emplacement exceptionnel :
+✅Réception, salon, 3 chambres, 3 SDB et 3 terrasses
+✅À partir de 1 200 000 DH.
+✅À 15 min de la plage et à 10 min de l’aéroport.
+
+Pour plus d’informations, complétez ce formulaire pour être recontacté par notre conseiller commercial</div>
+  <div class="media"><figure class="main"><div class="frame">
+          <img src="img/v1154373147095018.jpg" alt="Stories / Reels (9:16)" width="506" height="900" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">Vidéo · 54 s</span></div>
+          <figcaption>Stories / Reels (9:16)</figcaption></figure><div class="others"><figure class="small"><div class="frame">
+          <img src="img/v1482726453791472.jpg" alt="Colonne droite / recherche (16:9)" width="900" height="502" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">Vidéo · 50 s</span></div>
+          <figcaption>Colonne droite / recherche (16:9)</figcaption></figure></div></div>
+  <div class="ad-foot">
+    <div class="headline"><small>CORALIAIMMOBILIER.COM</small><b dir="auto">À Agadir, les meilleures opportunités ont une adresse chez Coralia</b><span class="legal" dir="auto">Conformément à la loi 09-08, vous disposez d’un droit d’accès, de rectification et d’opposition au traitement de vos données personnelles.</span></div>
+    <span class="cta">En savoir plus</span>
+  </div>
+  <div class="ad-links"><a href="https://coraliaimmobilier.com/campagnes/islane-agadir-webeuz/?utm_campaign=CAMPAGNE_CORALIA_WEBEUZ_NOV26" target="_blank" rel="noopener">Page de destination ↗</a><a href="https://fb.me/2m7mKeytDqf6sYo" target="_blank" rel="noopener">Aperçu Facebook ↗</a></div>
+</article><article class="ad coralia">
+  <header class="ad-head">
+    <span class="avatar" aria-hidden="true">C</span>
+    <div class="who"><b>Coralia</b><small>Sponsorisé</small></div>
+    <div class="chips"><span class="chip">Image</span></div>
+  </header>
+  <p class="ad-name">Islane - Visuel - NOV26</p>
+  <div class="caption">Islane by Coralia Premium, profitez d’appartements de Haut Standing dans un emplacement exceptionnel :
+✅Réception, salon, 3 chambres, 3 SDB et 3 terrasses
+✅À partir de 1 200 000 DH.
+✅À 15 min de la plage et à 10 min de l’aéroport.
+
+Pour plus d’informations, complétez ce formulaire pour être recontacté par notre conseiller commercial</div>
+  <div class="media"><figure class="main"><div class="frame">
+          <img src="img/66599a76a7f3.jpg" alt="Fil d&#x27;actualité (1:1)" width="900" height="900" loading="lazy"></div>
+          <figcaption>Fil d&#x27;actualité (1:1)</figcaption></figure><div class="others"><figure class="small"><div class="frame">
+          <img src="img/d0e6bcf22d2c.jpg" alt="Stories / Reels (9:16)" width="506" height="900" loading="lazy"></div>
+          <figcaption>Stories / Reels (9:16)</figcaption></figure></div></div>
+  <div class="ad-foot">
+    <div class="headline"><small>CORALIAIMMOBILIER.COM</small><b dir="auto">À Agadir, les meilleures opportunités ont une adresse chez Coralia</b><span class="legal" dir="auto">Conformément à la loi 09-08, vous disposez d’un droit d’accès, de rectification et d’opposition au traitement de vos données personnelles.</span></div>
+    <span class="cta">En savoir plus</span>
+  </div>
+  <div class="ad-links"><a href="https://coraliaimmobilier.com/campagnes/islane-agadir-webeuz/?utm_campaign=CAMPAGNE_CORALIA_WEBEUZ_NOV26" target="_blank" rel="noopener">Page de destination ↗</a><a href="https://fb.me/24wbzikjlQmgTtS" target="_blank" rel="noopener">Aperçu Facebook ↗</a></div>
+</article></div>
+  
+</section><section class="proj coralia" id="occ">
+  <div class="proj-head">
+    <div><p class="eyebrow">Coralia · Oujda</p><h3>Oujda City Center</h3></div>
+    <p class="count">3 pubs au lancement</p>
+  </div>
+  <div class="lp"><span class="lp-label">Redirige vers</span><ul><li><a href="https://coraliaimmobilier.com/campagnes/oujda-city-center-webeuz/?utm_campaign=CAMPAGNE_CORALIA_WEBEUZ_NOV26" target="_blank" rel="noopener" dir="auto">coraliaimmobilier.com/campagnes/oujda-city-center-webeuz/</a>
+        <span class="ok">Page en ligne · formulaire présent</span></li></ul></div>
+  
+  <div class="grid"><article class="ad coralia">
+  <header class="ad-head">
+    <span class="avatar" aria-hidden="true">C</span>
+    <div class="who"><b>Coralia</b><small>Sponsorisé</small></div>
+    <div class="chips"><span class="chip">Vidéo</span></div>
+  </header>
+  <p class="ad-name">OCC - Video - NOV26</p>
+  <div class="caption">En plein coeur du nouveau pôle urbain d’Oujda, découvrez nos appartements de Haut Standing à partir de 640 000 DH, avec plusieurs choix de superficies
+
+👉 Locaux commerciaux à partir de 1 240 000 DH
+
+Pour plus d’informations, complétez ce formulaire pour être recontacté par notre conseiller commercial</div>
+  <div class="media"><figure class="main"><div class="frame">
+          <img src="img/v1068975869527427.jpg" alt="Stories / Reels (9:16)" width="506" height="900" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">Vidéo · 47 s</span></div>
+          <figcaption>Stories / Reels (9:16)</figcaption></figure><div class="others"><figure class="small"><div class="frame">
+          <img src="img/v2367169010703122.jpg" alt="Colonne droite / recherche (16:9)" width="900" height="506" loading="lazy"><span class="play" aria-hidden="true"></span><span class="dur">Vidéo · 42 s</span></div>
+          <figcaption>Colonne droite / recherche (16:9)</figcaption></figure></div></div>
+  <div class="ad-foot">
+    <div class="headline"><small>CORALIAIMMOBILIER.COM</small><b dir="auto">🔑Oujda City Center : Faites le premier pas vers votre nouveau cadre de vie by Coralia Premium</b><span class="legal" dir="auto">Conformément à la loi 09-08, vous disposez d’un droit d’accès, de rectification et d’opposition au traitement de vos données personnelles.</span></div>
+    <span class="cta">En savoir plus</span>
+  </div>
+  <div class="ad-links"><a href="https://coraliaimmobilier.com/campagnes/oujda-city-center-webeuz/?utm_campaign=CAMPAGNE_CORALIA_WEBEUZ_NOV26" target="_blank" rel="noopener">Page de destination ↗</a><a href="https://fb.me/2pitgTrpwniBIBP" target="_blank" rel="noopener">Aperçu Facebook ↗</a></div>
+</article><article class="ad coralia">
+  <header class="ad-head">
+    <span class="avatar" aria-hidden="true">C</span>
+    <div class="who"><b>Coralia</b><small>Sponsorisé</small></div>
+    <div class="chips"><span class="chip">Image</span></div>
+  </header>
+  <p class="ad-name">OCC - Visuel 1 - NOV26</p>
+  <div class="caption">En plein coeur du nouveau pôle urbain d’Oujda, découvrez nos appartements de Haut Standing à partir de 640 000 DH, avec plusieurs choix de superficies
+
+👉 Locaux commerciaux à partir de 1 240 000 DH
+
+Pour plus d’informations, complétez ce formulaire pour être recontacté par notre conseiller commercial</div>
+  <div class="media"><figure class="main"><div class="frame">
+          <img src="img/65e8518e05b7.jpg" alt="Fil d&#x27;actualité (1:1)" width="900" height="900" loading="lazy"></div>
+          <figcaption>Fil d&#x27;actualité (1:1)</figcaption></figure><div class="others"><figure class="small"><div class="frame">
+          <img src="img/422962c6b974.jpg" alt="Stories / Reels (9:16)" width="506" height="900" loading="lazy"></div>
+          <figcaption>Stories / Reels (9:16)</figcaption></figure></div></div>
+  <div class="ad-foot">
+    <div class="headline"><small>CORALIAIMMOBILIER.COM</small><b dir="auto">🔑Oujda City Center : Faites le premier pas vers votre nouveau cadre de vie by Coralia Premium</b><span class="legal" dir="auto">Conformément à la loi 09-08, vous disposez d’un droit d’accès, de rectification et d’opposition au traitement de vos données personnelles.</span></div>
+    <span class="cta">En savoir plus</span>
+  </div>
+  <div class="ad-links"><a href="https://coraliaimmobilier.com/campagnes/oujda-city-center-webeuz/?utm_campaign=CAMPAGNE_CORALIA_WEBEUZ_NOV26" target="_blank" rel="noopener">Page de destination ↗</a><a href="https://fb.me/1XU03tqkEq7RgC3" target="_blank" rel="noopener">Aperçu Facebook ↗</a></div>
+</article><article class="ad coralia">
+  <header class="ad-head">
+    <span class="avatar" aria-hidden="true">C</span>
+    <div class="who"><b>Coralia</b><small>Sponsorisé</small></div>
+    <div class="chips"><span class="chip">Image</span></div>
+  </header>
+  <p class="ad-name">OCC - Visuel 2 - NOV26</p>
+  <div class="caption">En plein coeur du nouveau pôle urbain d’Oujda, découvrez nos appartements de Haut Standing à partir de 640 000 DH, avec plusieurs choix de superficies
+
+👉 Locaux commerciaux à partir de 1 240 000 DH
+
+Pour plus d’informations, complétez ce formulaire pour être recontacté par notre conseiller commercial</div>
+  <div class="media"><figure class="main"><div class="frame">
+          <img src="img/895b274edb29.jpg" alt="Fil d&#x27;actualité (4:5)" width="720" height="900" loading="lazy"></div>
+          <figcaption>Fil d&#x27;actualité (4:5)</figcaption></figure><div class="others"><figure class="small"><div class="frame">
+          <img src="img/16fb1d910f70.jpg" alt="Stories / Reels (9:16)" width="506" height="900" loading="lazy"></div>
+          <figcaption>Stories / Reels (9:16)</figcaption></figure><figure class="small"><div class="frame">
+          <img src="img/de4513d50c97.jpg" alt="Colonne droite / recherche (16:9)" width="900" height="506" loading="lazy"></div>
+          <figcaption>Colonne droite / recherche (16:9)</figcaption></figure></div></div>
+  <div class="ad-foot">
+    <div class="headline"><small>CORALIAIMMOBILIER.COM</small><b dir="auto">🔑Oujda City Center : Faites le premier pas vers votre nouveau cadre de vie by Coralia Premium</b><span class="legal" dir="auto">Conformément à la loi 09-08, vous disposez d’un droit d’accès, de rectification et d’opposition au traitement de vos données personnelles.</span></div>
+    <span class="cta">En savoir plus</span>
+  </div>
+  <div class="ad-links"><a href="https://coraliaimmobilier.com/campagnes/oujda-city-center-webeuz/?utm_campaign=CAMPAGNE_CORALIA_WEBEUZ_NOV26" target="_blank" rel="noopener">Page de destination ↗</a><a href="https://fb.me/290NCqgxBNMed5a" target="_blank" rel="noopener">Aperçu Facebook ↗</a></div>
+</article></div>
+  
+</section>
+</main>
+<footer class="wrap"><p>Pubs « Sponsorisé » reconstituées à partir des réglages Meta : l’affichage réel varie selon l’emplacement (fil d’actualité, stories, reels). Le lien « Aperçu Facebook » ouvre l’aperçu officiel de Meta. Préparé par l’équipe Traffic Webeuz.</p></footer>
+
+</body>
+</html>
